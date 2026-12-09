@@ -13,20 +13,20 @@ stages:
       size: 1472
     params:
       params.yaml:
-        process.corr_threshold: 0.5
+        process.corr_threshold: 0.4
     outs:
     - path: data/processed
       hash: md5
-      md5: c3c0e26038a7cc70b414bcdbc655cdf2.dir
-      size: 57260
+      md5: 721c930326e7eb68c5852d3d5754fea5.dir
+      size: 64850
       nfiles: 1
   split:
     cmd: python src/split.py
     deps:
     - path: data/processed
       hash: md5
-      md5: c3c0e26038a7cc70b414bcdbc655cdf2.dir
-      size: 57260
+      md5: 721c930326e7eb68c5852d3d5754fea5.dir
+      size: 64850
       nfiles: 1
     - path: src/split.py
       hash: md5
@@ -40,16 +40,16 @@ stages:
     outs:
     - path: data/split
       hash: md5
-      md5: 1ae23ccb746f880dfb9751263789dc53.dir
-      size: 58516
+      md5: d6653ee878866dbd7a60dd74d5bda966.dir
+      size: 66128
       nfiles: 4
   train:
     cmd: python src/train.py
     deps:
     - path: data/split
       hash: md5
-      md5: 1ae23ccb746f880dfb9751263789dc53.dir
-      size: 58516
+      md5: d6653ee878866dbd7a60dd74d5bda966.dir
+      size: 66128
       nfiles: 4
     - path: src/train.py
       hash: md5
@@ -57,25 +57,25 @@ stages:
       size: 1315
     params:
       params.yaml:
-        train.model: foret_aleatoire
+        train.model: regression_lineaire
         train.seed: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: d6a09de38398901e3c8c0183c58af518
-      size: 7900193
+      md5: 41b6dd6f12a1a75c00ba459d2165731e
+      size: 1247
   evaluate:
     cmd: python src/eval.py
     deps:
     - path: data/split
       hash: md5
-      md5: 1ae23ccb746f880dfb9751263789dc53.dir
-      size: 58516
+      md5: d6653ee878866dbd7a60dd74d5bda966.dir
+      size: 66128
       nfiles: 4
     - path: models/model.pkl
       hash: md5
-      md5: d6a09de38398901e3c8c0183c58af518
-      size: 7900193
+      md5: 41b6dd6f12a1a75c00ba459d2165731e
+      size: 1247
     - path: src/eval.py
       hash: md5
       md5: 09ea9367882add7e43484a1f356faf88
@@ -83,5 +83,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: e86a5216962624adc92450f5e8cb0d24
-      size: 229
+      md5: 63d2114a5e131e83aea6600ccc5dfa90
+      size: 230

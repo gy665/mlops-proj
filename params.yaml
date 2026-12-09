@@ -1,9 +1,12 @@
 process:
-  corr_threshold: 0.5   # keeps variables whose |correlation| with SalePrice is above this
+  corr_threshold: 0.4  # keeps variables whose |correlation| with SalePrice is above this
 split:
   test_size: 0.2
   n_bins: 5             # number of bins used to stratify the target
   seed: 43
 train:
-  model: foret_aleatoire   # l'autre valeur sera : foret_aleatoire
+  model: regression_lineaire   # l'autre valeur sera : foret_aleatoire
   seed: 42
+promotion:
+  rmse_max: 43000              # adapte selon ton essai retenu
+  ecart_train_test_max: 2000   # adapte selon ton essai retenu

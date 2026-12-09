@@ -1,6 +1,9 @@
 ﻿.venv/
 venv/
-data/
-model.pkl
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+data/
+models/
+reports/
+model.pkl

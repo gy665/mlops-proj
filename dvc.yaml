@@ -24,6 +24,9 @@ stages:
     deps:
       - src/train.py
       - data/split
+    params:
+      - train.model
+      - train.seed
     outs:
       - models/model.pkl
   evaluate:

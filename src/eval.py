@@ -60,9 +60,13 @@ def main() -> None:
     }
 
     with mlflow.start_run():
-        mlflow.log_params({**params["process"], **params["split"]})
+        mlflow.log_params({**params["process"], **params["split"], **params["train"]})
         mlflow.log_metrics(flat_metrics)
-        mlflow.sklearn.log_model(model, name="model")
+        mlflow.sklearn.log_model(
+            model,
+            name="model",
+            skops_trusted_types=["sklearn.tree._tree.Tree"],
+        )
         mlflow.set_tag("git_commit", sha)
         mlflow.log_artifact(str(ROOT / "dvc.lock"))
 

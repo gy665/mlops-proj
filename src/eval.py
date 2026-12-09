@@ -63,10 +63,11 @@ def main() -> None:
         mlflow.log_params({**params["process"], **params["split"], **params["train"]})
         mlflow.log_metrics(flat_metrics)
         mlflow.sklearn.log_model(
-            model,
-            name="model",
-            skops_trusted_types=["sklearn.tree._tree.Tree"],
-        )
+         model,
+         name="model",
+         registered_model_name="immoscore-price-estimator",
+         skops_trusted_types=["sklearn.tree._tree.Tree"],
+     )
         mlflow.set_tag("git_commit", sha)
         mlflow.log_artifact(str(ROOT / "dvc.lock"))
 

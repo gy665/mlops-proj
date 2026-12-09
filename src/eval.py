@@ -4,11 +4,15 @@ Reads : models/model.pkl, data/split/*
 Writes: reports/metrics.json
 """
 import json
+import subprocess
 from pathlib import Path
 
 import joblib
+import mlflow
+import mlflow.sklearn
 import numpy as np
 import pandas as pd
+import yaml
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +43,28 @@ def main() -> None:
 
     for name, m in metrics.items():
         print(f"[eval] {name:5s} RMSE={m['rmse']:,.0f}  MAE={m['mae']:,.0f}  R2={m['r2']:.4f}")
+
+    # --- Instrumentation MLflow (Atelier 7) ---
+    with open(ROOT / "params.yaml", encoding="utf-8") as f:
+        params = yaml.safe_load(f)
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
+
+    flat_metrics = {
+        "rmse_train": metrics["train"]["rmse"],
+        "mae_train": metrics["train"]["mae"],
+        "r2_train": metrics["train"]["r2"],
+        "rmse_test": metrics["test"]["rmse"],
+        "mae_test": metrics["test"]["mae"],
+        "r2_test": metrics["test"]["r2"],
+        "ecart_rmse": abs(metrics["test"]["rmse"] - metrics["train"]["rmse"]),
+    }
+
+    with mlflow.start_run():
+        mlflow.log_params({**params["process"], **params["split"]})
+        mlflow.log_metrics(flat_metrics)
+        mlflow.sklearn.log_model(model, name="model")
+        mlflow.set_tag("git_commit", sha)
+        mlflow.log_artifact(str(ROOT / "dvc.lock"))
 
 
 if __name__ == "__main__":

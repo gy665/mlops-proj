@@ -8,3 +8,6 @@ data/*.txt
 models/
 reports/
 model.pkl
+mlruns/
+mlartifacts/
+mlflow.db

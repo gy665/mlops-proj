@@ -1,8 +1,6 @@
-pandas
-numpy
-scikit-learn
-joblib
-matplotlib
-ipykernel
-jupyter
-pyyaml
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.1
+PyYAML==6.0.4
+scikit-learn==1.9.1
